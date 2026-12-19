@@ -1,12 +1,17 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
+from lcg import LCG, module, multi, incrément
 
 
-# fonction provisoire en attendant celle de Tom. Il renvoie N nombres dans [0,1[
-def uniformes_provisoire(N, graine):
-    rng = np.random.default_rng(graine)
-    return rng.random(N)
+# génerateur uniforme à partir de la lcg de la partie 1
+def uniformes_lcg(N, graine):
+    x = graine
+    U = []
+    for k in range(N):
+        x = LCG(x,multi, incrément, module)
+        U.append(x / module)
+    return U
 
 # probabilités P(X=k) pour k=0 avec la récurence
 def probas_binomiale(n,p):
@@ -38,7 +43,7 @@ def inverse_binomiale(u,F):
 #entrées: n,p, taille N de l'échantillon, graine, generateur d'uniformes
 # Sorties: echantillon, valeurs theoriques, valeurs empiriques, figure
 
-def simuler_binomiale(n,p,N,graine, generateur=uniformes_provisoire):
+def simuler_binomiale(n,p,N,graine, generateur=uniformes_lcg):
     probas = probas_binomiale(n,p)
     F = repartition_binomiale(probas)
 
@@ -72,7 +77,7 @@ def simuler_binomiale(n,p,N,graine, generateur=uniformes_provisoire):
 #Entrées: theta, taille N, graine, generateurs d'uniformes, largeur delta des classes
 #Sorties: echantillon, valeurs theoriques, valeurs empiriques, figure
 
-def simuler_exponentielle( theta,N,graine,generateur=uniformes_provisoire, delta= 0.02):
+def simuler_exponentielle( theta,N,graine,generateur=uniformes_lcg, delta= 0.02):
     U = np.array(generateur(N,graine))
     echantillon = -np.log(1 - U) / theta
     theorique = { "esperance": 1 / theta, "variance": 1 / theta **2}
