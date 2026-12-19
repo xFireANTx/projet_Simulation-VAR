@@ -1,7 +1,7 @@
 import time
 import matplotlib.pyplot as plt
 import numpy as np
-
+import math
 
 def LCG(seed, mult, inc, mod): 
 	return (mult*seed + inc)%mod
@@ -11,7 +11,7 @@ def liste_premier(nombre,tableau):
 	if nombre < 2:
 		return tableau
 		
-	limite = int(nombre**0.5)+1 #On ne peut pas trouver de diviseur premier > sqrt(nombre)
+	limite = int(math.sqrt(nombre))+1 #On ne peut pas trouver de diviseur premier > sqrt(nombre)
 	for i in range(2,limite):
 		if(nombre%i == 0):
 			tableau.append(i)
@@ -20,20 +20,14 @@ def liste_premier(nombre,tableau):
 	return tableau
 	
 def copremier(c,mod):
-	liste_c = []
-	liste_premier(c,liste_c)
-	liste_m = []
-	liste_premier(mod, liste_m)
-	for i in liste_c:
-		if i in liste_m :
-			return False
-	return True
-
+	if(math.gcd(c,mod) == 1):
+		return True
+	return False
 
 #On cherche à savoir si tous les facteurs premiers du module divisent multiplicateur-1
 def facteur_mod_division(module, multiplicateur):
-	if(multiplicateur == 1):
-		return True
+	if(multiplicateur <= 1):
+		return False
 	mult = multiplicateur-1
 	mod = []
 	mod = liste_premier(module, mod)
@@ -54,23 +48,29 @@ def verif_4(module,multi):
 			return False
 	return True
 	
-#on génère des paramètres qui vérifient le théorème d'Hull_Dobell à partir d'une seed obtenu en fonction du temps (time.time())
+#on génère des paramètres qui vérifient le théorème d'Hull_Dobell à partir d'un module obtenu en fonction du temps (time.time())
 def generateur_Hull_Dobel(module,multi,incrément):
-	if(incrément >= module or incrément < 0 or not copremier(incrément,module)):
+
+	#On cherche un incrément fonctionnel si celui donné n'est pas bon
+	if(incrément >= module or incrément <= 0 or not copremier(incrément,module)):
 		incrément = 1
+		while(math.gcd(incrément, module) != 1):
+			incrément += 1
 		
 	if(multi <= 0 or multi >= module):
 		multi = 1
-		incrément = 1
 	
-	if( not verif_4(module,multi) or not facteur_mod_division(module, multi )):
-		return generateur_Hull_Dobel(module, multi+1, incrément)
+	for k in range(module):
+		if(verif_4(module,multi) and facteur_mod_division(module,multi)):
+			print(f"Voici les 2 paramètres permettant d'obtenir un LCG fonctionnel à partir d'un module de :{module}\nMultiplicateur = {multi}\nIncrément = {incrément}")
+			return (module,multi,incrément)
+		multi = (multi % (module -1))+1
+
 	
-	print(f"Voici les 2 paramètres permettant d'obtenir un LCG fonctionnel à partir d'un module de :{module}\nMultiplicateur = {multi}\nIncrément = {incrément}")
-	return (module,multi,incrément)
 	
 
 nb_génération = 10000 #Combien de fois on utilise le générateur de nombres
+
 ################# MAUVAIS GENERATEUR ########################
 """
 module_mauvais = 20
@@ -91,7 +91,7 @@ ax.set_ylabel
 plt.show()"""
 ################# BON GENERATEUR ############################
 
-seed_max = 1000000
+seed_max = 10000
 valeur = [0] * seed_max
 x_0 = int(time.time())%seed_max
 x_n = x_0
@@ -100,7 +100,7 @@ multi = 4
 incrément = 13
 module = seed_max
 
-valeur_lcg = generateur_Hull_Dobel(seed_max,multi,incrément)
+valeur_lcg = generateur_Hull_Dobel(module,multi,incrément)
 multi = valeur_lcg[1]
 incrément = valeur_lcg[2]
 
@@ -113,10 +113,9 @@ for k in range(nb_génération):
 #print(f"Tableau: \n {valeur}")
 
 
-tableau = []
+tableau_uni = []
 for k in range(nb_génération):
 	x_n = LCG(x_n, multi, incrément, module)
-	tableau.append(x_n/module)
+	tableau_uni.append(x_n/module)
 
-print(f"Tableau: \n {tableau}")
-
+print(f"Valeur de X~U(0,1): \n {tableau_uni}")
