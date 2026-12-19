@@ -1,4 +1,7 @@
 import time
+import matplotlib.pyplot as plt
+import numpy as np
+
 
 def LCG(seed, mult, inc, mod): 
 	return (mult*seed + inc)%mod
@@ -67,7 +70,28 @@ def generateur_Hull_Dobel(module,multi,incrément):
 	return (module,multi,incrément)
 	
 
-seed_max = 80000
+nb_génération = 10000 #Combien de fois on utilise le générateur de nombres
+################# MAUVAIS GENERATEUR ########################
+"""
+module_mauvais = 20
+multi_mauvais = 1
+incrément_mauvais = 4
+x_0_mauvais = int(time.time())
+x_n_mauvais = x_0_mauvais
+
+tableau_mauvais = [0] * module_mauvais
+
+for k in range(nb_génération):
+	x_n_mauvais = LCG(x_n_mauvais, multi_mauvais, incrément_mauvais, module_mauvais)
+	tableau_mauvais[x_n_mauvais] += 1
+	
+fig, ax = plt.subplots()
+ax.bahr(uniques[k for k in range(nb_génération)],tableau_mauvais)
+ax.set_ylabel
+plt.show()"""
+################# BON GENERATEUR ############################
+
+seed_max = 1000000
 valeur = [0] * seed_max
 x_0 = int(time.time())%seed_max
 x_n = x_0
@@ -80,14 +104,19 @@ valeur_lcg = generateur_Hull_Dobel(seed_max,multi,incrément)
 multi = valeur_lcg[1]
 incrément = valeur_lcg[2]
 
-nb_génération = 1000000
 
 for k in range(nb_génération):
 	x_n = LCG(x_n, multi, incrément, module)
 	#print(x_n)
 	valeur[x_n]+=1
 
-print(f"Tableau: \n {valeur}")
+#print(f"Tableau: \n {valeur}")
 
 
+tableau = []
+for k in range(nb_génération):
+	x_n = LCG(x_n, multi, incrément, module)
+	tableau.append(x_n/module)
+
+print(f"Tableau: \n {tableau}")
 
