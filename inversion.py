@@ -1,8 +1,15 @@
+# simulation par inversion de B(16,0.53) et exponentielle E(5.5)
+
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from lcg import LCG, module, multi, incrément
+module= 10**9
+multi = 21
+incrément = 13
 
+#memes a et c que lcg mais avec un m trés grand devant N
+def LCG( seed, mult, inc, mod):
+    return (mult*seed + inc) % mod
 
 # génerateur uniforme à partir de la lcg de la partie 1
 def uniformes_lcg(N, graine):
@@ -13,7 +20,7 @@ def uniformes_lcg(N, graine):
         U.append(x / module)
     return U
 
-# probabilités P(X=k) pour k=0 avec la récurence
+# probabilités P(X=k) pour k=0 avec la récurrence
 def probas_binomiale(n,p):
     probas = [(1-p)**n]
     for k in range(n):
@@ -31,7 +38,7 @@ def repartition_binomiale(probas):
         F.append(cumul)
     return F
 
-# Inverse generaliste: plus petit k tel que F(k) >= u
+# Inverse generalise: plus petit k tel que F(k) >= u
 # k < len(F) - 1 pour ne pas sortir de la liste
 def inverse_binomiale(u,F):
     k = 0
