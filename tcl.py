@@ -11,21 +11,20 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
     var_t = 1.0 / 12
     sigma_t = np.sqrt(var_t)
 
-    n_sim = echantillon
-    X = rng.uniform(0.0, 1.0, size=(n_sim, somme))
+    X = rng.uniform(0.0, 1.0, size=(echantillon, somme))
     Sn = np.sum(X, axis = 1)
 
     Zn = (Sn - somme * mu_t) / (sigma_t * np.sqrt(somme))
 
     sigma = np.sqrt(var)
-    echantillon = mu + sigma * Zn
+    tableau = mu + sigma * Zn
 
     temps_execution = time.perf_counter() - t_debut
     
     stats_reelles = {
-        "moyenne" : float(np.mean(echantillon)),
-        "variance" : float(np.var(echantillon, ddof = 1)),
-        "ecart_type" : float(np.std(echantillon, ddof = 1)),
+        "moyenne" : float(np.mean(tableau)),
+        "variance" : float(np.var(tableau, ddof = 1)),
+        "ecart_type" : float(np.std(tableau, ddof = 1)),
         "temps_execution_s" : temps_execution,
     }
 
@@ -38,13 +37,13 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
     graphique, axes = plt.subplots(figsize = (10, 5))
 
     axes.hist(
-        echantillon,
+        tableau,
         bins = 50,
         density = True,
         alpha = 0.6,
         color = "black",
         edgecolor = "white",
-        label = f"TCL empirique (N = {n_sim}, n = {somme})",
+        label = f"TCL empirique (N = {echantillon}, n = {somme})",
     )
 
     x_grid = np.linspace(
@@ -70,6 +69,6 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
     axes.grid(alpha = 0.25)
     plt.tight_layout()
 
-    return echantillon, stats_theoriques, stats_reelles, graphique
+    return tableau, stats_theoriques, stats_reelles, graphique
 
 
