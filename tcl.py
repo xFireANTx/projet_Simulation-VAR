@@ -1,17 +1,24 @@
 import time
 import matplotlib.pyplot as plt
 import numpy as np
+from lcg import LCG
 
 def simuler_normale_tcl(seed, mu, var, echantillon, somme):
     t_debut = time.perf_counter()
-    rng = np.random.default_rng(seed)
 
     #loi uniforme U(0, 1)
     mu_t = 0.5
     var_t = 1.0 / 12
     sigma_t = np.sqrt(var_t)
 
-    X = rng.uniform(0.0, 1.0, size=(echantillon, somme))
+    mod = 1000000000
+
+    X = np.empty((echantillon, somme), dtype = float)
+
+    for i in range(echantillon):
+        for j in range(somme):
+            seed = LCG(seed, 21, 13, mod)
+            X[i, j] = seed / mod
     Sn = np.sum(X, axis = 1)
 
     Zn = (Sn - somme * mu_t) / (sigma_t * np.sqrt(somme))
@@ -62,11 +69,16 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
         label = f"densite theorique N({mu}, {var})"
     )
 
-    axes.set_title("simulation d'une loie normale par le TCL")
+    axes.set_title(
+        f"Simulation d'une loi normale par le TCL\n"
+        f"mu = {stats_reelles['moyenne']}, "
+        f"variance = {stats_reelles['variance']}\n"
+    )
     axes.legend()
-    axes.set_ylabel("desite")
+    axes.set_ylabel("densité")
     axes.set_xlabel("x")
     axes.grid(alpha = 0.25)
+    
     plt.tight_layout()
 
     return tableau, stats_theoriques, stats_reelles, graphique
