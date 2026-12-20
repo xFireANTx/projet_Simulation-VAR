@@ -4,7 +4,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 module= 10**9
-multi = 21
+multi = 123461
 incrément = 13
 
 #memes a et c que lcg mais avec un m trés grand devant N
