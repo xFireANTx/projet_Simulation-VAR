@@ -1,16 +1,21 @@
+import time
+import matplotlib.pyplot as plt
+import numpy as np
+import math
+
 def LCG(seed, mult, inc, mod): 
 	return (mult*seed + inc)%mod
 
 
-multi = 21 
+multi = 123461
 incrément = 13
 nb_génération = 10000
-module = nb_génération
-seed = 75%module
+module = 1000000000
+seed = 42
 
 x = []
 y = []
-#seed = int(time.time())%seed_max
+seed_max = 1000000000
 
 mu = 8
 sigma = 7
@@ -37,10 +42,14 @@ for k in range(nb_génération):
 	y.append(y_temp)	
 
 	
-print(f"Valeur de X~N(8,49): \n {x}")
+#print(f"Valeur de X~N(8,49): \n {x}")
+
+x_theo = np.linspace(mu - 4*sigma, mu + 4*sigma, 200)
+y_theo = (1 / (sigma * np.sqrt(2 * np.pi))) * np.exp(-0.5 * ((x_theo - mu) / sigma)**2)
 
 plt.hist(x, bins=40, density=True, alpha=0.6, color='b', label='X simulé')
-plt.title("Distribution de X ~ N(8, 49)")
+plt.plot(x_theo, y_theo, 'r-', linewidth=2, label='Densité théorique N(8, 49)')
+plt.title(f"Distribution de X ~ N(8, 49)\nMéthode Box-Muller\nQuantité de nombres générés: {nb_génération}")
 plt.xlabel("Valeur")
 plt.ylabel("Densité")
 plt.legend()
