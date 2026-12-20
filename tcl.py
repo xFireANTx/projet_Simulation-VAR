@@ -17,7 +17,7 @@ def simuler_normale_tcl_LGC(seed, mu, var, echantillon, somme):
 
     for i in range(echantillon):
         for j in range(somme):
-            seed = LCG(seed, 21, 13, mod)
+            seed = LCG(seed, 123461, 13, mod)
             X[i, j] = seed / mod
     Sn = np.sum(X, axis = 1)
 
@@ -70,7 +70,7 @@ def simuler_normale_tcl_LGC(seed, mu, var, echantillon, somme):
     )
 
     axes.set_title(
-        f"Simulation d'une loi normale par le TCL\n"
+        f"Simulation d'une loi normale par le TCL avec LGC\n"
         f"mu = {stats_reelles['moyenne']}, "
         f"variance = {stats_reelles['variance']}\n"
     )
@@ -145,7 +145,7 @@ def simuler_normale_tcl_loi_python(seed, mu, var, echantillon, somme):
     )
 
     axes.set_title(
-        f"Simulation d'une loi normale par le TCL\n"
+        f"Simulation d'une loi normale par le TCL avec une loi uniforme de python\n"
         f"mu = {stats_reelles['moyenne']}, "
         f"variance = {stats_reelles['variance']}\n"
     )
@@ -159,3 +159,44 @@ def simuler_normale_tcl_loi_python(seed, mu, var, echantillon, somme):
     return tableau, stats_theoriques, stats_reelles, graphique
 
 
+if __name__ == "__main__":
+    seed = 42
+    mu = 8
+    var = 49
+    echantillon = 10000
+    somme = 100
+
+    tableau, stats_theo, stats_reel, graphique = simuler_normale_tcl_LGC(
+        seed=seed,
+        mu=mu,
+        var=var,
+        echantillon=echantillon,
+        somme=somme,
+    )
+
+    print("=== Statistiques théoriques ===")
+    for cle, val in stats_theo.items():
+        print(f"  {cle} : {val}")
+
+    print("\n=== Statistiques réelles ===")
+    for cle, val in stats_reel.items():
+        print(f"  {cle} : {val}")
+
+    plt.show()
+    tableau, stats_theo, stats_reel, graphique = simuler_normale_tcl_loi_python(
+        seed=seed,
+        mu=mu,
+        var=var,
+        echantillon=echantillon,
+        somme=somme,
+    )
+    
+    print("=== Statistiques théoriques ===")
+    for cle, val in stats_theo.items():
+        print(f"  {cle} : {val}")
+    
+    print("\n=== Statistiques réelles ===")
+    for cle, val in stats_reel.items():
+        print(f"  {cle} : {val}")
+    
+    plt.show()
