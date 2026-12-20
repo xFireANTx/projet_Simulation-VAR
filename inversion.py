@@ -111,7 +111,7 @@ def simuler_exponentielle( theta,N,graine,generateur=uniformes_lcg, delta= 0.02)
 
 if __name__ == "__main__":
     N= 10000
-    graine = 25
+    graine = 42
 
     ech_bin, theo_bin, emp_bin, fig_bin = simuler_binomiale(16, 0.53,N, graine)
     print("=== Binomiale B(16,0.53) ===")
