@@ -1,3 +1,6 @@
+def LCG(seed, mult, inc, mod): 
+	return (mult*seed + inc)%mod
+
 x = []
 y = []
 seed = int(time.time())%seed_max
