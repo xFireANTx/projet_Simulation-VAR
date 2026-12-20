@@ -1,6 +1,12 @@
 def LCG(seed, mult, inc, mod): 
 	return (mult*seed + inc)%mod
 
+seed = 75
+multi = 21 
+incrément = 13
+nb_génération = 10000
+module = nb_génération
+
 x = []
 y = []
 seed = int(time.time())%seed_max
