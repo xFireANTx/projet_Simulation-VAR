@@ -1,11 +1,12 @@
 def LCG(seed, mult, inc, mod): 
 	return (mult*seed + inc)%mod
 
-seed = 75
+
 multi = 21 
 incrément = 13
 nb_génération = 10000
 module = nb_génération
+seed = 75%module
 
 x = []
 y = []
