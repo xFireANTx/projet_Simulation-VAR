@@ -53,4 +53,6 @@ plt.title(f"Distribution de X ~ N(8, 49)\nMéthode Box-Muller\nQuantité de nomb
 plt.xlabel("Valeur")
 plt.ylabel("Densité")
 plt.legend()
-plt.show()
+#plt.show()
+plt.savefig("Loi_Normal(8,49).png", dpi=300, bbox_inches='tight')
+plt.close()
