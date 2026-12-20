@@ -9,7 +9,7 @@ module = nb_génération
 
 x = []
 y = []
-seed = int(time.time())%seed_max
+#seed = int(time.time())%seed_max
 
 mu = 8
 sigma = 7
