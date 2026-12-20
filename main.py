@@ -20,8 +20,8 @@ print("Exponentielle : ésperance théorique", theo["esperance"],"empirique =",e
 print("Exponentielle : variance théorique ", theo["variance"], "empirique = ", emp["variance"])
 
 print("    TCL    ")
-from tcl import simuler_normale_tcl
-ech, theo, emp, fig = simuler_normale_tcl(graine,8,49,N,100)
+from tcl import simuler_normale_tcl_LGC
+ech, theo, emp, fig = simuler_normale_tcl_LGC(graine,8,49,N,100)
 fig.savefig("tcl.png")
 print("TCL : moyenne théorique", theo["moyenne"],"empirique =",emp["moyenne"])
 print("TCL : variance théorique", theo["variance"],"empirique =",emp["variance"])
