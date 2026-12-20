@@ -11,11 +11,11 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
     var_t = 1.0 / 12
     sigma_t = np.sqrt(var_t)
 
-
-    X = rng.uniform(0.0, 1.0, size=(echantillon, somme))
+    n_sim = echantillon
+    X = rng.uniform(0.0, 1.0, size=(n_sim, somme))
     Sn = np.sum(X, axis = 1)
 
-    Zn = (Sn - somme * mu) / (sigma_t * np.sqrt(somme))
+    Zn = (Sn - somme * mu_t) / (sigma_t * np.sqrt(somme))
 
     sigma = np.sqrt(var)
     echantillon = mu + sigma * Zn
@@ -24,18 +24,19 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
     
     stats_reelles = {
         "moyenne" : float(np.mean(echantillon)),
-        "varience" : float(np.var(echantillon, ddof = 1)),
+        "variance" : float(np.var(echantillon, ddof = 1)),
         "ecart_type" : float(np.std(echantillon, ddof = 1)),
         "temps_execution_s" : temps_execution,
     }
 
     stats_theoriques = {
-        "moyenne" : mu_t,
-        "variance" : var_t,
-        "ecart_type" : sigma_t
+        "moyenne" : mu,
+        "variance" : var,
+        "ecart_type" : sigma
     }
 
     graphique, axes = plt.subplots(figsize = (10, 5))
+
     axes.hist(
         echantillon,
         bins = 50,
@@ -43,15 +44,15 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
         alpha = 0.6,
         color = "black",
         edgecolor = "white",
-        label = f"TCL empirique (N = {echantillon}, n = {somme})",
+        label = f"TCL empirique (N = {n_sim}, n = {somme})",
     )
 
     x_grid = np.linspace(
-        mu_t - 4 * sigma_t, mu_t + 4 * sigma_t, 300
+        mu - 4 * sigma, mu + 4 * sigma, 300
     )
 
     pdf_t = (
-        1.0 / (sigma_t * np.sqrt(2.0 * np.pi))) * np.exp(-0.5 * ((x_grid - mu_t) / sigma_t) ** 2
+        1.0 / (sigma * np.sqrt(2.0 * np.pi))) * np.exp(-0.5 * ((x_grid - mu) / sigma) ** 2
     )
 
     axes.plot(
@@ -59,7 +60,7 @@ def simuler_normale_tcl(seed, mu, var, echantillon, somme):
         pdf_t,
         color = "red",
         lw = 2,
-        label = f"densite theorique N({mu_t}, {var_t})"
+        label = f"densite theorique N({mu}, {var})"
     )
 
     axes.set_title("simulation d'une loie normale par le TCL")
